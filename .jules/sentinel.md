@@ -1,0 +1,4 @@
+## 2024-05-28 - [Missing Auth Middleware in Controllers]
+**Vulnerability:** Missing authentication on the `CustomerController`. The endpoints exposing sensitive customer data and contract details were accessible without being logged in.
+**Learning:** Authentication in this application is sometimes applied inconsistently inside individual controller constructors (e.g., using `$this->middleware('auth');`) rather than being centrally grouped in `routes/web.php`. `ContractController` and `HomeController` had the auth middleware, but `CustomerController` did not.
+**Prevention:** When auditing or creating controllers in this specific legacy Laravel structure, always verify that `$this->middleware('auth');` is present in the constructor if the endpoints are not centrally protected in the route definitions.
