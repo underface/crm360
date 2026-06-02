@@ -1,0 +1,4 @@
+## 2024-05-20 - Missing Authentication on CustomerController
+**Vulnerability:** The `CustomerController` endpoints (like viewing all customers and individual customer details including contracts) were exposed to unauthenticated users.
+**Learning:** This legacy Laravel 5.4 application applies authentication inconsistently inside individual controller constructors rather than grouping routes centrally in `routes/web.php` with middleware. This architectural pattern makes it easy to forget to add authentication when creating new controllers.
+**Prevention:** Always verify that the `auth` middleware is applied in the constructor of any controller that exposes sensitive data or functionality. Consider refactoring routing to centrally manage middleware for easier auditing.
