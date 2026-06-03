@@ -1,0 +1,4 @@
+## 2024-06-03 - Missing Authentication Middleware in Controllers
+**Vulnerability:** The `CustomerController` endpoints were exposed without authentication because the controller was missing the `auth` middleware.
+**Learning:** This app uses an inconsistent authentication pattern where the `auth` middleware is applied inside individual controller constructors instead of being centrally grouped in `routes/web.php`. This architectural pattern requires careful verification when auditing or creating controllers to prevent accidental exposure of protected endpoints.
+**Prevention:** All newly created or modified controllers should be audited to ensure the `__construct()` method correctly applies the `auth` middleware unless explicitly intended to be public. Consider moving all protected routes into a centralized `Route::group(['middleware' => 'auth'], function() { ... })` in `routes/web.php` for consistency.
