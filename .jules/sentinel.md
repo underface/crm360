@@ -1,0 +1,4 @@
+## 2024-05-24 - Unescaped Output in Controller Responses (XSS)
+**Vulnerability:** Found an unescaped variable (`$comment->comments`) being concatenated directly into an HTML string and echoed in the `HomeController::testget` method. This creates a high-priority Cross-Site Scripting (XSS) vulnerability.
+**Learning:** The application manually constructs HTML strings in controllers instead of using Blade templates for all responses. This bypasses Blade's automatic escaping, requiring developers to manually sanitize output.
+**Prevention:** Always use Blade templates for returning HTML. If manual HTML string construction is absolutely necessary, use Laravel's `e()` helper function on any user-supplied or database-retrieved data before concatenating it into the string.
