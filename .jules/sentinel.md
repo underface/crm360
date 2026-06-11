@@ -1,0 +1,4 @@
+## 2024-05-24 - Missing Authentication on CustomerController
+**Vulnerability:** The CustomerController was completely open to unauthenticated users, exposing sensitive customer and contract data.
+**Learning:** This codebase applies authentication on a per-controller basis (using `$this->middleware('auth');` in the controller's `__construct` method) rather than routing groups. This pattern is error-prone, as it requires developers to remember to manually add the middleware check for each new controller created.
+**Prevention:** In the short term, always double-check new or existing controllers for the `__construct` authentication middleware pattern. In the long term, migrate authentication middleware to a centralized location, such as a routing group in `routes/web.php` (`Route::group(['middleware' => 'auth'], function () { ... })`), so that controllers are secured by default.
