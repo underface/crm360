@@ -1,0 +1,4 @@
+## 2026-06-12 - Missing Route Authentication in Controller Constructors
+**Vulnerability:** The application was missing authentication on `CustomerController` endpoints, allowing unauthenticated users to potentially view or manipulate customer data.
+**Learning:** In this legacy Laravel 5.4 application, authentication middleware is applied inconsistently. Instead of grouping protected routes in `routes/web.php` under an `auth` middleware group, authentication is often applied directly within individual controller constructors (e.g., `$this->middleware('auth');`). This architectural pattern makes it easy to forget to secure new or existing controllers.
+**Prevention:** Always verify that newly created controllers or existing controllers without constructors include the `$this->middleware('auth');` call, or preferably, refactor the application to use route-level middleware grouping in `routes/web.php` for centralized security management.
