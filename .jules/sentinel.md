@@ -1,0 +1,4 @@
+## 2024-06-13 - Manual HTML Construction Leading to XSS
+**Vulnerability:** The application was vulnerable to Cross-Site Scripting (XSS) due to manual string concatenation of HTML content incorporating unsanitized user data (database records) directly inside controllers (e.g., `HomeController::testget`) instead of using Blade templates.
+**Learning:** Bypassing Blade's automated output escaping by constructing HTML manually in controllers is a recurring anti-pattern that exposes the application to XSS attacks, as developers may forget to manually escape every dynamic value.
+**Prevention:** Always use Blade templates for rendering HTML content, which automatically escapes output. If manual HTML construction in controllers or classes is strictly necessary, always wrap dynamic variables with Laravel's `e()` helper function to safely escape HTML entities.
