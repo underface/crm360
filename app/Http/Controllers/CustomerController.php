@@ -11,6 +11,17 @@ use App\Contract;
 class CustomerController extends Controller
 {
     /**
+     * Create a new controller instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        // SECURE: Enforce authentication on all CustomerController routes
+        $this->middleware('auth');
+    }
+
+    /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
