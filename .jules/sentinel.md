@@ -1,0 +1,4 @@
+## 2024-03-24 - Inconsistent Authentication Middleware Application
+**Vulnerability:** The `CustomerController` endpoints (and potentially others) were exposing sensitive customer data and contracts because they were missing the `auth` middleware.
+**Learning:** Authentication in this application is inconsistently applied inside individual controller constructors (e.g., using `$this->middleware('auth');`) rather than being centrally grouped in `routes/web.php`. This architectural pattern requires careful verification when auditing or creating controllers to prevent accidental exposure of protected endpoints.
+**Prevention:** Centralize route protection in `routes/web.php` using route groups with the `auth` middleware, rather than relying on developers to remember to include it in individual controller constructors. When reviewing new controllers, explicitly verify authentication middleware presence.
