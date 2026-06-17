@@ -1,0 +1,4 @@
+## 2024-05-24 - Missing Authentication on CustomerController
+**Vulnerability:** The `CustomerController` completely lacked authentication middleware, exposing sensitive customer information (including contracts and prepaids) to unauthenticated users.
+**Learning:** Authentication in this Laravel application is applied inconsistently inside individual controller constructors rather than being centrally grouped in `routes/web.php`. This architectural pattern requires careful verification when creating or auditing controllers to prevent accidental exposure of protected endpoints.
+**Prevention:** Consider grouping routes that require authentication under an `auth` middleware group in `routes/web.php` rather than relying on individual controller constructors. Always verify that new controllers have the appropriate authentication applied.
