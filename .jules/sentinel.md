@@ -1,0 +1,4 @@
+## 2026-06-21 - [Inconsistent Authentication Architecture]
+**Vulnerability:** Missing authentication on endpoints exposing sensitive customer data.
+**Learning:** Authentication in this application is often applied inconsistently inside individual controller constructors (e.g., using `$this->middleware('auth');`) rather than being centrally grouped in `routes/web.php`. This architectural pattern requires careful verification when auditing or creating controllers to prevent accidental exposure of protected endpoints.
+**Prevention:** Apply authentication middleware centrally in `routes/web.php` or ensure every controller has the appropriate middleware applied in its constructor.
