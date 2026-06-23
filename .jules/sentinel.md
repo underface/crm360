@@ -1,0 +1,4 @@
+## 2026-06-23 - Missing Authentication on Sensitive Controller
+**Vulnerability:** The CustomerController, which exposes sensitive customer data and contract details, lacked authentication entirely, allowing unauthenticated public access.
+**Learning:** The application uses an architectural pattern where authentication is applied inconsistently via `$this->middleware('auth');` inside individual controller constructors, rather than being centrally grouped in `routes/web.php`. This makes it extremely easy to forget authentication on newly created controllers.
+**Prevention:** Always verify authentication is applied inside the constructor of newly created or audited controllers. In the future, consider refactoring route groups in `routes/web.php` to centralize authentication and prevent endpoints from accidentally escaping protection.
