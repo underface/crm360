@@ -50,9 +50,9 @@ class HomeController extends Controller
          foreach($comments as $comment)
          {
             $html .="<blockquote>
-                     ".$comment->comments."
+                     ".e($comment->comments)."
                      <footer>
-                     ".$comment->created_at."
+                     ".e($comment->created_at)."
                      </footer>
                      </blockquote>
                      ";
