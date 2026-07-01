@@ -1,0 +1,4 @@
+## 2024-07-01 - XSS in Manual HTML Construction
+**Vulnerability:** XSS vulnerability in HomeController@testget where unescaped user input (comments) was concatenated directly into an HTML string and output to the response.
+**Learning:** This legacy Laravel 5.4 application sometimes constructs HTML responses manually within controllers instead of relying entirely on Blade templates. Because Blade's automatic escaping (`{{ $var }}`) is bypassed in this pattern, any user data included in these strings is vulnerable to Cross-Site Scripting (XSS).
+**Prevention:** Always use Laravel's `e()` helper function to manually escape any data being interpolated into HTML strings inside controllers. Alternatively, refactor these controller methods to return JSON and handle HTML rendering on the client side, or use Blade partials.
